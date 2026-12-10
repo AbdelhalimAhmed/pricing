@@ -31,7 +31,6 @@ h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-si
 .seg button{min-height:44px;font-weight:600;font-size:15px;font-family:inherit;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:6px 16px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.save{color:var(--pink);font-weight:700}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px;margin-top:24px}
 .tier{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .tier.pick{border:2px solid var(--pink)}
@@ -71,10 +70,6 @@ td.n,th.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
       <button id="b2" type="button" data-t="bundle2"></button>
       <button id="b4" type="button" data-t="bundle4"></button>
     </div>
-    <div class="seg" role="group" id="billSeg">
-      <button id="m" type="button" data-t="monthly"></button>
-      <button id="y" type="button"></button>
-    </div>
   </div>
   <div class="tiers" id="tiers"></div>
 </div></section>
@@ -96,8 +91,8 @@ td.n,th.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 {
 const S={
 ar:{dir:'rtl',title:'الباقات والأسعار',h1:'نظام كاشير وإدارة وتطبيقات لمتجرك، بسعر يناسب السوق المصري',lede:'اختار الباقة على حسب حجم نشاطك. كل الباقات فيها الكاشير ولوحة الإدارة، وتقدر تضيف تطبيق العملاء وتطبيق المندوب.',
- bundle2:'تطبيقين: كاشير + إدارة',bundle4:'الأربع تطبيقات',monthly:'شهري',yearly:'سنوي',save:'شهرين مجانًا',
- perMonth:'ج.م / شهريًا',perYear:'ج.م / سنويًا',setup:'رسوم تجهيز لمرة واحدة',equals:'يعادل',monthWord:'ج.م شهريًا',pick:'الأنسب لمعظم المحلات',
+ bundle2:'تطبيقين: كاشير + إدارة',bundle4:'الأربع تطبيقات',
+ perMonth:'ج.م / شهريًا',setup:'رسوم تجهيز لمرة واحدة',pick:'الأنسب لمعظم المحلات',
  appsH:'الأربع تطبيقات',appsLede:'باقة التطبيقين فيها الكاشير ولوحة الإدارة. الباقة الكاملة تضيف تطبيق العملاء وتطبيق المندوب.',
  addH:'إضافات',addCol1:'الإضافة',addCol2:'السعر',notesH:'ملاحظات',lang:'English',egp:'ج.م',
  tiers:[
@@ -107,10 +102,10 @@ ar:{dir:'rtl',title:'الباقات والأسعار',h1:'نظام كاشير و
   {k:'المؤسسات',who:'متاجر كبيرة بأكثر من ١٠ فروع',db:'خادم خاص أسرع + نسخ احتياطي يومي',lim:['فروع وأجهزة كاشير بلا حد','دعم فني بأولوية','دومين خاص باسمك','نقل البيانات والتدريب'],lim4:['تطبيق العملاء + أسطول مناديب','حجم أكبر من رسائل البريد']}],
  apps:[['كاشير (POS)','يشتغل من غير إنترنت، باركود، طباعة إيصالات ودرج كاشير. على الآيفون والأندرويد والويندوز والماك والمتصفح.',2],['لوحة الإدارة','المنتجات والأسعار والمخزون والفروع والموظفين والتقارير — من الموبايل أو الكمبيوتر.',2],['تطبيق العملاء','عملاءك يطلبوا من الموبايل باسم متجرك وشعاره، ويتابعوا طلباتهم.',4],['تطبيق المندوب','الطلبات توصل للمناديب بإشعار، وأول واحد يقبل ياخدها، مع خريطة واتصال بالعميل.',4]],
  addons:[['جهاز كاشير إضافي','١٤٩ ج.م / شهريًا'],['فرع إضافي','٢٩٩ ج.م / شهريًا'],['تطبيق المندوب مع باقة التطبيقين (الأساسية والنمو)','٢٩٩ ج.م / شهريًا'],['رسائل SMS','حسب الاستهلاك'],['نقل البيانات من إكسل أو نظام كاشير تاني','١٬٥٠٠ ج.م مرة واحدة'],['تدريب في المحل وتركيب الطابعات','١٬٠٠٠ ج.م للزيارة (القاهرة والجيزة)']],
- notes:['الأسعار لا تشمل ضريبة القيمة المضافة ١٤٪.','الاشتراك السنوي: تدفع ١٠ شهور وتاخد ١٢.','رسوم التجهيز تشمل تجهيز النظام بشعار متجرك، وإعداد الحسابات، ونشر التطبيقات.','تطبيق العملاء على الآيفون محتاج حساب مطوّر أبل باسم متجرك (٩٩ دولار سنويًا) — بنساعدك تفتحه.','تقدر تكبّر باقتك في أي وقت وبياناتك بتتنقل معاك.']},
+ notes:['الأسعار لا تشمل ضريبة القيمة المضافة ١٤٪.','رسوم التجهيز تشمل تجهيز النظام بشعار متجرك، وإعداد الحسابات، ونشر التطبيقات.','تطبيق العملاء على الآيفون محتاج حساب مطوّر أبل باسم متجرك (٩٩ دولار سنويًا) — بنساعدك تفتحه.','تقدر تكبّر باقتك في أي وقت وبياناتك بتتنقل معاك.']},
 en:{dir:'ltr',title:'Plans & pricing',h1:'POS, back office and apps for your store, priced for the Egyptian market',lede:'Pick the plan that fits the size of your business. Every plan includes the POS and the admin dashboard; add the customer app and the courier app when you need them.',
- bundle2:'2 apps: POS + Admin',bundle4:'All 4 apps',monthly:'Monthly',yearly:'Yearly',save:'2 months free',
- perMonth:'EGP / month',perYear:'EGP / year',setup:'one-time setup',equals:'equals',monthWord:'EGP a month',pick:'Best for most stores',
+ bundle2:'2 apps: POS + Admin',bundle4:'All 4 apps',
+ perMonth:'EGP / month',setup:'one-time setup',pick:'Best for most stores',
  appsH:'The four apps',appsLede:'The 2-app bundle includes the POS and the admin dashboard. The full bundle adds the customer app and the courier app.',
  addH:'Add-ons',addCol1:'Add-on',addCol2:'Price',notesH:'Good to know',lang:'عربي',egp:'EGP',
  tiers:[
@@ -120,36 +115,33 @@ en:{dir:'ltr',title:'Plans & pricing',h1:'POS, back office and apps for your sto
   {k:'Enterprise',who:'Large retailer, 10+ branches',db:'Faster private server + daily backups',lim:['Unlimited branches and terminals','Priority support','Your own custom domain','Data migration and training'],lim4:['Customer app + courier fleet','Higher email volume']}],
  apps:[['POS','Works offline, barcode scanning, receipt printing and cash drawer. On iPhone, Android, Windows, Mac and the browser.',2],['Admin dashboard','Products, prices, stock, branches, staff and reports — from phone or computer.',2],['Customer app','Your customers order from their phone under your store’s name and logo, and track their orders.',4],['Courier app','New orders reach couriers as a notification, first to accept gets it, with map and one-tap call.',4]],
  addons:[['Extra POS terminal','149 EGP / month'],['Extra branch','299 EGP / month'],['Courier app on a 2-app Starter or Growth plan','299 EGP / month'],['SMS messages','Pay as you use'],['Data import from Excel or another POS','1,500 EGP one-time'],['On-site training & printer setup','1,000 EGP per visit (Cairo & Giza)']],
- notes:['Prices exclude 14% VAT.','Yearly plan: pay for 10 months, get 12.','The setup fee covers branding the system with your logo, setting up accounts and publishing the apps.','The customer app on iPhone needs an Apple developer account in your store’s name (99 USD a year) — we help you open it.','Upgrade any time; your data moves with you.']}
+ notes:['Prices exclude 14% VAT.','The setup fee covers branding the system with your logo, setting up accounts and publishing the apps.','The customer app on iPhone needs an Apple developer account in your store’s name (99 USD a year) — we help you open it.','Upgrade any time; your data moves with you.']}
 };
 const PRICE=[[599,999],[1199,1899],[2499,3499],[4999,6999]],SETUP=[1500,3000,5000,10000],PICK=1;
 const ICONS=['<rect x="6" y="8" width="28" height="20" rx="3"/><path d="M14 34h12M20 28v6"/><path d="M12 16h16M12 21h9"/>','<rect x="6" y="6" width="28" height="28" rx="4"/><path d="M13 26v-6M20 26V14M27 26v-9"/>','<rect x="12" y="4" width="16" height="32" rx="4"/><path d="M17 30h6"/><path d="M16 14h8l-1 7h-6z"/>','<circle cx="12" cy="28" r="4"/><circle cx="30" cy="28" r="4"/><path d="M16 28h10l-4-10h-6M22 18l3-6h4"/>'];
-let lang='ar',bundle=0,year=false;
-try{const s=JSON.parse(localStorage.getItem('pricing')||'null');if(s){lang=s.lang==='en'?'en':'ar';bundle=s.bundle?1:0;year=!!s.year}}catch(e){}
+let lang='ar',bundle=0;
+try{const s=JSON.parse(localStorage.getItem('pricing')||'null');if(s){lang=s.lang==='en'?'en':'ar';bundle=s.bundle?1:0}}catch(e){}
 const $=id=>document.getElementById(id);
 function render(){
  const t=S[lang],nf=n=>n.toLocaleString(lang==='ar'?'ar-EG':'en-US');
  document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.title=t.title;
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
  $('lang').textContent=t.lang;
- $('y').innerHTML='';$('y').append(t.yearly+' · ');const sv=document.createElement('span');sv.className='save';sv.textContent=t.save;$('y').append(sv);
  $('b2').setAttribute('aria-pressed',bundle===0);$('b4').setAttribute('aria-pressed',bundle===1);
- $('m').setAttribute('aria-pressed',!year);$('y').setAttribute('aria-pressed',year);
- $('tiers').innerHTML=t.tiers.map((x,i)=>{const p=PRICE[i][bundle],amt=year?p*10:p;
+ $('tiers').innerHTML=t.tiers.map((x,i)=>{const amt=PRICE[i][bundle];
   return `<div class="tier${i===PICK?' pick':''}">${i===PICK?`<span class="pill">${t.pick}</span>`:''}<h3>${x.k}</h3><span class="who">${x.who}</span>
-  <div class="amt">${nf(amt)} <small>${year?t.perYear:t.perMonth}</small></div>
-  <span class="sub">${year?`${t.equals} ${nf(Math.round(amt/12))} ${t.monthWord} · `:''}${nf(SETUP[i])} ${t.egp} ${t.setup}</span>
+  <div class="amt">${nf(amt)} <small>${t.perMonth}</small></div>
+  <span class="sub">${nf(SETUP[i])} ${t.egp} ${t.setup}</span>
   <ul>${x.lim.concat(bundle?x.lim4:[]).map(l=>`<li>${l}</li>`).join('')}</ul>
   <div class="db">${x.db}</div></div>`}).join('');
  $('apps').innerHTML=t.apps.map((a,i)=>`<div class="app"><svg viewBox="0 0 40 40" fill="none" stroke="${a[2]===4?'#ff2e7e':'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[i]}</svg>
   <h3>${a[0]}<span class="badge ${a[2]===4?'b4':'b2'}">${a[2]===4?t.bundle4:t.bundle2}</span></h3><p>${a[1]}</p></div>`).join('');
  $('addons').innerHTML=t.addons.map(a=>`<tr><td>${a[0]}</td><td class="n">${a[1]}</td></tr>`).join('');
  $('notes').innerHTML=t.notes.map(n=>`<li>${n}</li>`).join('');
- try{localStorage.setItem('pricing',JSON.stringify({lang,bundle,year}))}catch(e){}
+ try{localStorage.setItem('pricing',JSON.stringify({lang,bundle}))}catch(e){}
 }
 $('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';render()};
 $('b2').onclick=()=>{bundle=0;render()};$('b4').onclick=()=>{bundle=1;render()};
-$('m').onclick=()=>{year=false;render()};$('y').onclick=()=>{year=true;render()};
 render();
 }
 </script>
