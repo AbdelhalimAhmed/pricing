@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الباقات والأسعار</title>
-<meta name="description" content="Plans and pricing for the retail platform: POS, admin dashboard, customer ordering app and courier app.">
+<title>لمّة للأعمال — الباقات والأسعار</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="description" content="Lammah Business (لمّة للأعمال) plans and pricing: POS, admin dashboard, customer ordering app and courier app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,6 +26,7 @@ h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-si
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--card)}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.brand img{width:56px;height:56px;border-radius:16px;box-shadow:0 6px 18px rgba(0,152,224,.3)}.brand span{display:flex;flex-direction:column;line-height:1.2}.brand b{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:600}.brand small{font-family:Cairo,sans-serif;font-size:15px;font-weight:600;color:var(--mute)}
 .lede{max-width:64ch;color:var(--mute);margin:12px 0 0;font-size:17px}
 .lang{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,Cairo,sans-serif;cursor:pointer}
 .switches{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px}
@@ -63,6 +66,7 @@ td.n,th.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band"><div class="wrap">
   <div class="top">
     <div>
+      <div class="brand"><img src="logo.png" alt="Lammah" width="56" height="56"><span><b>Lammah Business</b><small>لمّة للأعمال</small></span></div>
       <h1 data-t="h1"></h1>
       <p class="lede" data-t="lede"></p>
     </div>
@@ -100,7 +104,7 @@ td.n,th.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 <script>
 {
 const S={
-ar:{dir:'rtl',title:'الباقات والأسعار',h1:'نظام كاشير وإدارة وتطبيقات لمتجرك',lede:'اختار الباقة على حسب حجم نشاطك. كل الباقات فيها الكاشير ولوحة الإدارة، وتقدر تضيف تطبيق العملاء وتطبيق المندوب.',
+ar:{dir:'rtl',title:'لمّة للأعمال — الباقات والأسعار',h1:'نظام كاشير وإدارة وتطبيقات لمتجرك',lede:'اختار الباقة على حسب حجم نشاطك. كل الباقات فيها الكاشير ولوحة الإدارة، وتقدر تضيف تطبيق العملاء وتطبيق المندوب.',
  bundle2:'تطبيقين: كاشير + إدارة',bundle4:'الأربع تطبيقات',
  perMonth:'ج.م / شهريًا',setup:'رسوم تجهيز لمرة واحدة',pick:'الأنسب لمعظم المحلات',
  appsH:'الأربع تطبيقات',appsLede:'باقة التطبيقين فيها الكاشير ولوحة الإدارة. الباقة الكاملة تضيف تطبيق العملاء وتطبيق المندوب.',
@@ -122,7 +126,7 @@ ar:{dir:'rtl',title:'الباقات والأسعار',h1:'نظام كاشير و
  apps:[['كاشير (POS)','يشتغل من غير إنترنت، باركود، طباعة إيصالات ودرج كاشير. على الآيفون والأندرويد والويندوز والماك والمتصفح.',2],['لوحة الإدارة','المنتجات والأسعار والمخزون والفروع والموظفين والتقارير — من الموبايل أو الكمبيوتر.',2],['تطبيق العملاء','عملاءك يطلبوا من الموبايل باسم متجرك وشعاره، ويتابعوا طلباتهم. نسخة الآيفون محتاجة حساب أبل باسمك (٩٩ دولار سنويًا على العميل).',4],['تطبيق المندوب','الطلبات توصل للمناديب بإشعار، وأول واحد يقبل ياخدها، مع خريطة واتصال بالعميل.',4]],
  addons:[['جهاز كاشير إضافي','١٤٩ ج.م / شهريًا'],['فرع إضافي','٢٩٩ ج.م / شهريًا'],['تطبيق المندوب مع باقة التطبيقين (الأساسية والنمو)','٢٩٩ ج.م / شهريًا'],['رسائل SMS','حسب الاستهلاك'],['نقل البيانات من إكسل أو نظام كاشير تاني','١٬٥٠٠ ج.م مرة واحدة']],
  notes:['رسوم حساب مطوّر أبل (٩٩ دولار سنويًا) لنشر تطبيقات الآيفون باسم متجرك بيدفعها العميل مباشرةً لأبل، وهي مش داخلة في سعر الباقة ولا رسوم التجهيز. بنساعدك تفتح الحساب.','رسوم التجهيز تشمل تجهيز النظام بشعار متجرك، وإعداد الحسابات، ونشر التطبيقات.','تقدر تكبّر باقتك في أي وقت وبياناتك بتتنقل معاك.']},
-en:{dir:'ltr',title:'Plans & pricing',h1:'POS, back office and apps for your store',lede:'Pick the plan that fits the size of your business. Every plan includes the POS and the admin dashboard; add the customer app and the courier app when you need them.',
+en:{dir:'ltr',title:'Lammah Business — Plans & pricing',h1:'POS, back office and apps for your store',lede:'Pick the plan that fits the size of your business. Every plan includes the POS and the admin dashboard; add the customer app and the courier app when you need them.',
  bundle2:'2 apps: POS + Admin',bundle4:'All 4 apps',
  perMonth:'EGP / month',setup:'one-time setup',pick:'Best for most stores',
  appsH:'The four apps',appsLede:'The 2-app bundle includes the POS and the admin dashboard. The full bundle adds the customer app and the courier app.',
