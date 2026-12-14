@@ -16,7 +16,7 @@
    IDEA: the shop counter — till, customer's phone and courier, all in Lammah blue.
    PICTURE: a drawn counter scene in the hero: POS printing a receipt, a phone with an order, a courier route.
    COLOUR and TYPE: Lammah blue field, deep ink, white cards, coral accent; Cairo (Arabic) + Figtree (Latin), as in the apps.
-   LAYOUT: nav, blue hero with scene, apps, plans with bundle switch, data table, add-ons + notes, footer. */
+   LAYOUT: nav, blue hero with scene, apps, plans, separate-apps and Hub notes, data table, add-ons + notes, footer. */
 :root{color-scheme:light dark;--blue:#0aa0e0;--blue2:#0786c0;--deep:light-dark(#0b2033,#e8f4fb);--bg:light-dark(#f3f8fb,#071724);--card:light-dark(#ffffff,#0d2436);--line:light-dark(#dbe7ef,#1b3a52);--mute:light-dark(#4d6577,#9fb9cc);--coral:#ff5a4e;--tint:light-dark(#e5f5fc,#0b2f45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -217,9 +217,12 @@ footer small{opacity:.7;margin-inline-start:auto}
 <section id="plans" style="padding-top:0"><div class="wrap">
   <div class="plansHead">
     <div><div class="eyebrow" data-t="plansEye"></div><h2 data-t="plansH"></h2></div>
-    <div class="seg" role="group"><button id="b2" type="button" data-t="bundle2"></button><button id="b4" type="button" data-t="bundle4"></button></div>
   </div>
   <div class="tiers" id="tiers"></div>
+  <div class="grid2">
+    <div class="panel"><h3 data-t="sepH"></h3><p class="lede" data-t="sepP" style="margin-top:8px"></p><ul class="notes" id="sepList" style="margin-top:16px"></ul></div>
+    <div class="panel"><h3 data-t="hubH"></h3><p class="lede" data-t="hubP" style="margin-top:8px"></p><ul class="notes" id="hubList" style="margin-top:16px"></ul></div>
+  </div>
 </div></section>
 
 <section id="data" style="padding-top:0"><div class="wrap">
@@ -245,15 +248,19 @@ const IC={
  cour:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-7H8M14 10l2-4h3"/></svg>'};
 const S={
 ar:{dir:'rtl',title:'لمّه للأعمال — الباقات والأسعار',navApps:'التطبيقات',navPlans:'الباقات',navData:'البيانات',
- h1:'نظام كاشير وإدارة وتطبيقات لمتجرك',lede:'اختار الباقة على حسب حجم نشاطك. كل الباقات فيها الكاشير ولوحة الإدارة، وتقدر تضيف تطبيق العملاء وتطبيق المندوب.',
+ h1:'نظام كاشير وإدارة وتطبيقات لمتجرك',lede:'اختار الباقة على حسب حجم نشاطك. كل الباقات فيها الكاشير ولوحة الإدارة. تطبيق العملاء وتطبيق المندوب بيتباعوا لوحدهم من غير اشتراك شهري: بناخد ٥٪ من مبيعات تطبيق العملاء بس.',
  chips:['بيشتغل من غير إنترنت','عربي وإنجليزي','آيفون · أندرويد · ويندوز · ماك','باسم وشعار متجرك'],cta:'شوف الباقات',
- appsEye:'كل اللي متجرك محتاجه',appsH:'الأربع تطبيقات',appsLede:'باقة التطبيقين فيها الكاشير ولوحة الإدارة. الباقة الكاملة تضيف تطبيق العملاء وتطبيق المندوب.',
+ appsEye:'كل اللي متجرك محتاجه',appsH:'التطبيقات',appsLede:'الكاشير ولوحة الإدارة في كل باقة. تطبيق العملاء وتطبيق المندوب منفصلين عن الباقة.',
  plansEye:'أسعار شهرية',plansH:'اختار الباقة المناسبة',
- bundle2:'تطبيقين: كاشير + إدارة',bundle4:'الأربع تطبيقات',
+ badgeInc:'في كل باقة',badgeSep:'بيتباع لوحده · ٥٪ من المبيعات',
+ sepH:'تطبيق العملاء وتطبيق المندوب',sepP:'مش جزء من الباقة. من غير اشتراك شهري، وبتدفع بس لما تبيع.',
+ sepList:['بناخد ٥٪ من مبيعات الطلبات اللي بتتم من تطبيق العملاء (سعر الأصناف بعد الخصم، من غير الضريبة ورسوم التوصيل).','مبيعات الكاشير والفواتير والتحصيل النقدي من المناديب مفيهاش أي نسبة.','الطلب الملغي مفيهوش نسبة. النسبة بتتحسب لما الطلب يكتمل وبتتحاسب شهريًا.','تطبيق المندوب مفيهوش حد لعدد المناديب، ومفيش رسوم عليه لو بيوصّل طلبات تطبيق العملاء.'],
+ hubH:'لمّه هَب: سوق لمتاجر كتير في تطبيق واحد',hubP:'اختياري. متجرك يظهر لعملاء Hub من غير اشتراك.',
+ hubList:['عمولة ٥٪ على كل طلب بيجيلك من Hub، وطلبات Hub مبتتحسبش مرتين (مفيش ٥٪ تطبيق العملاء عليها).','الطلبات بتنزل على الكاشير بتاعك زي أي طلب تاني.','شركات التوصيل بتشتغل بمناديبها على تطبيق المندوب.'],
  perMonth:'ج.م / شهريًا',setup:'رسوم تجهيز لمرة واحدة',pick:'الأنسب لمعظم المحلات',
  mb:'ميجا',gb:'جيجا',cardData:['قاعدة بيانات','صور','نقل شهري'],
  dataEye:'من غير مفاجآت',dataH:'البيانات المشمولة في كل باقة',dataLede:'كل باقة فيها مساحة واستهلاك شهري محدد لمتجرك كله (كل الفروع مع بعض). معظم المحلات بتستخدم أقل من كده بكتير، ولو احتجت أكتر بتضيف باقة إضافية بسعر بسيط.',
- dataCol:'البند',extraCol:'لو احتجت أكتر',only4:'مع الأربع تطبيقات بس',
+ dataCol:'البند',extraCol:'لو احتجت أكتر',
  dataRows:[
   ['قاعدة البيانات','المبيعات والمنتجات والعملاء والمخزون والتقارير',v=>`≈ ${v} عملية بيع`,'+١ جيجا: ٥٠ ج.م / شهريًا'],
   ['مساحة الصور والملفات','صور المنتجات والشعار والفواتير',v=>`≈ ${v} صورة منتج`,'+١٠ جيجا: ٥٠ ج.م / شهريًا'],
@@ -262,23 +269,27 @@ ar:{dir:'rtl',title:'لمّه للأعمال — الباقات والأسعار
  dataNotes:['متجرك عمره ما بيقف لو عديت الحد: بنبلغك لما تقرب منه، والزيادة بتتضاف على فاتورة الشهر اللي بعده، أو تقدر تنقل لباقة أكبر.','الكاشير بيشتغل من غير إنترنت وبيحتفظ بالمنتجات على الجهاز، فاستهلاك نقل البيانات بيكون قليل.','الأرقام التقريبية للمبيعات والصور للتوضيح، والعدد الفعلي بيختلف حسب عدد الأصناف في كل فاتورة وحجم الصور.'],
  addH:'إضافات',notesH:'ملاحظات',lang:'English',egp:'ج.م',
  tiers:[
-  {k:'الأساسية',who:'محل واحد، كشك، كافيه',db:'سحابة مشتركة — بيانات متجرك معزولة ومحمية',lim:['فرع واحد','جهازين كاشير (ويب، كمبيوتر، أندرويد)','٣ حسابات موظفين','حتى ٢٬٠٠٠ منتج'],lim4:['تطبيق العملاء للطلب أونلاين','حتى ٢ مندوب توصيل']},
-  {k:'النمو',who:'سلسلة صغيرة من ٢–٣ فروع',db:'سحابة مشتركة — بيانات متجرك معزولة ومحمية',lim:['حتى ٣ فروع','٦ أجهزة كاشير','١٠ حسابات موظفين','حتى ١٠٬٠٠٠ منتج'],lim4:['تطبيق عملاء باسم وشعار متجرك','حتى ٦ مناديب توصيل']},
-  {k:'الأعمال',who:'سلسلة محلات قائمة',db:'قاعدة بيانات خاصة بيك وحدك + نسخ احتياطي يومي',lim:['حتى ١٠ فروع','٢٠ جهاز كاشير','موظفين بلا حد','تقارير ومخزون لكل الفروع','نسخة الآيفون (iOS) مجانًا'],lim4:['تطبيق العملاء على حسابات أبل وجوجل الخاصة بيك','مناديب بلا حد']},
-  {k:'المؤسسات',who:'متاجر كبيرة بأكثر من ١٠ فروع',db:'خادم خاص أسرع + نسخ احتياطي يومي',lim:['فروع وأجهزة كاشير بلا حد','دعم فني بأولوية','دومين خاص باسمك','نقل البيانات والتدريب','نسخة الآيفون (iOS) مجانًا'],lim4:['تطبيق العملاء + أسطول مناديب','حجم أكبر من رسائل البريد']}],
- apps:[['pos','كاشير (POS)','يشتغل من غير إنترنت، باركود، طباعة إيصالات ودرج كاشير. على الآيفون والأندرويد والويندوز والماك والمتصفح.',2],['admin','لوحة الإدارة','المنتجات والأسعار والمخزون والفروع والموظفين والتقارير — من الموبايل أو الكمبيوتر.',2],['cust','تطبيق العملاء','عملاءك يطلبوا من الموبايل باسم متجرك وشعاره، ويتابعوا طلباتهم. نسخة الآيفون متاحة كإضافة.',4],['cour','تطبيق المندوب','الطلبات توصل للمناديب بإشعار، وأول واحد يقبل ياخدها، مع خريطة واتصال بالعميل.',4]],
- addons:[['جهاز كاشير إضافي','١٤٩ ج.م / شهريًا'],['فرع إضافي','٢٩٩ ج.م / شهريًا'],['نسخة الآيفون (iOS) من التطبيقات (مجانًا في باقتي الأعمال والمؤسسات)','٣٠٠ ج.م / شهريًا'],['تطبيق المندوب مع باقة التطبيقين (الأساسية والنمو)','٢٩٩ ج.م / شهريًا'],['رسائل SMS','حسب الاستهلاك'],['نقل البيانات من إكسل أو نظام كاشير تاني','١٬٥٠٠ ج.م مرة واحدة'],['أي تعديل أو ميزة إضافية خاصة بمتجرك','بعرض سعر منفصل قبل التنفيذ']],
+  {k:'الأساسية',who:'محل واحد، كشك، كافيه',db:'سحابة مشتركة — بيانات متجرك معزولة ومحمية',lim:['فرع واحد','جهازين كاشير (ويب، كمبيوتر، أندرويد)','٣ حسابات موظفين','حتى ٢٬٠٠٠ منتج']},
+  {k:'النمو',who:'سلسلة صغيرة من ٢–٣ فروع',db:'سحابة مشتركة — بيانات متجرك معزولة ومحمية',lim:['حتى ٣ فروع','٦ أجهزة كاشير','١٠ حسابات موظفين','حتى ١٠٬٠٠٠ منتج']},
+  {k:'الأعمال',who:'سلسلة محلات قائمة',db:'قاعدة بيانات خاصة بيك وحدك + نسخ احتياطي يومي',lim:['حتى ١٠ فروع','٢٠ جهاز كاشير','موظفين بلا حد','تقارير ومخزون لكل الفروع','نسخة الآيفون (iOS) مجانًا']},
+  {k:'المؤسسات',who:'متاجر كبيرة بأكثر من ١٠ فروع',db:'خادم خاص أسرع + نسخ احتياطي يومي',lim:['فروع وأجهزة كاشير بلا حد','دعم فني بأولوية','دومين خاص باسمك','نقل البيانات والتدريب','نسخة الآيفون (iOS) مجانًا','حجم أكبر من رسائل البريد']}],
+ apps:[['pos','كاشير (POS)','يشتغل من غير إنترنت، باركود، طباعة إيصالات ودرج كاشير. على الآيفون والأندرويد والويندوز والماك والمتصفح.',2],['admin','لوحة الإدارة','المنتجات والأسعار والمخزون والفروع والموظفين والتقارير — من الموبايل أو الكمبيوتر.',2],['cust','تطبيق العملاء','عملاءك يطلبوا من الموبايل باسم متجرك وشعاره، ويتابعوا طلباتهم. نسخة الآيفون متاحة كإضافة، وفي باقتي الأعمال والمؤسسات تقدر تنشره على حسابات أبل وجوجل الخاصة بيك.',4],['cour','تطبيق المندوب','الطلبات توصل للمناديب بإشعار، وأول واحد يقبل ياخدها، مع خريطة واتصال بالعميل.',4]],
+ addons:[['جهاز كاشير إضافي','١٤٩ ج.م / شهريًا'],['فرع إضافي','٢٩٩ ج.م / شهريًا'],['نسخة الآيفون (iOS) من التطبيقات (مجانًا في باقتي الأعمال والمؤسسات)','٣٠٠ ج.م / شهريًا'],['تطبيق العملاء وتطبيق المندوب','من غير اشتراك · ٥٪ من مبيعات تطبيق العملاء'],['رسائل SMS','حسب الاستهلاك'],['نقل البيانات من إكسل أو نظام كاشير تاني','١٬٥٠٠ ج.م مرة واحدة'],['أي تعديل أو ميزة إضافية خاصة بمتجرك','بعرض سعر منفصل قبل التنفيذ']],
  notes:['رسوم التجهيز تشمل تجهيز النظام بشعار متجرك، وإعداد الحسابات، ونشر التطبيقات.','تقدر تكبّر باقتك في أي وقت وبياناتك بتتنقل معاك.','الأسعار ممكن تتغير حسب سعر صرف الدولار، لأن تكلفة الاستضافة والخدمات السحابية بتتدفع بالدولار. هنبلغك قبل أي تغيير بوقت كافي.']},
 en:{dir:'ltr',title:'Lammah Business — Plans & pricing',navApps:'Apps',navPlans:'Plans',navData:'Data',
- h1:'POS, back office and apps for your store',lede:'Pick the plan that fits the size of your business. Every plan includes the POS and the admin dashboard; add the customer app and the courier app when you need them.',
+ h1:'POS, back office and apps for your store',lede:'Pick the plan that fits the size of your business. Every plan includes the POS and the admin dashboard. The customer app and the courier app are sold separately with no monthly fee: we take 5% of the sales made through the customer app, and nothing else.',
  chips:['Works offline','Arabic & English','iPhone · Android · Windows · Mac','Your store’s name & logo'],cta:'See the plans',
- appsEye:'Everything your store needs',appsH:'The four apps',appsLede:'The 2-app bundle includes the POS and the admin dashboard. The full bundle adds the customer app and the courier app.',
+ appsEye:'Everything your store needs',appsH:'The apps',appsLede:'The POS and the admin dashboard come with every plan. The customer app and the courier app are separate from the plan.',
  plansEye:'Monthly prices',plansH:'Pick the right plan',
- bundle2:'2 apps: POS + Admin',bundle4:'All 4 apps',
+ badgeInc:'In every plan',badgeSep:'Sold separately · 5% of sales',
+ sepH:'Customer app and courier app',sepP:'Not part of the plan. No monthly subscription; you pay only when you sell.',
+ sepList:['We take 5% of the sales of orders placed through the customer app (item prices after discounts, excluding tax and delivery fees).','POS sales, invoices and couriers collecting cash carry no fee.','Cancelled orders carry no fee. The share is counted when an order completes and billed monthly.','The courier app has no courier limit and no fee of its own when it delivers customer-app orders.'],
+ hubH:'Lammah Hub: one marketplace app for many stores',hubP:'Optional. Your store appears to Hub customers with no subscription.',
+ hubList:['5% commission on each order that comes from Hub. Hub orders are never charged twice (the 5% customer-app share does not apply to them).','Orders arrive on your POS like any other order.','Delivery companies work with their own couriers on the courier app.'],
  perMonth:'EGP / month',setup:'one-time setup',pick:'Best for most stores',
  mb:'MB',gb:'GB',cardData:['database','photos','transfer / month'],
  dataEye:'No surprises',dataH:'Data included in every plan',dataLede:'Each plan includes storage and a monthly allowance for your whole store (all branches together). Most stores use far less; if you need more, you add an extra pack for a small fee.',
- dataCol:'Item',extraCol:'If you need more',only4:'With all 4 apps only',
+ dataCol:'Item',extraCol:'If you need more',
  dataRows:[
   ['Database','Sales, products, customers, stock and reports',v=>`≈ ${v} sales`,'+1 GB: 50 EGP / month'],
   ['Photo & file storage','Product photos, logo and invoices',v=>`≈ ${v} product photos`,'+10 GB: 50 EGP / month'],
@@ -287,18 +298,18 @@ en:{dir:'ltr',title:'Lammah Business — Plans & pricing',navApps:'Apps',navPlan
  dataNotes:['Your store never stops if you go over: we let you know when you get close, and extra usage is added to the next month’s invoice — or you can move up a plan.','The POS works offline and keeps products on the device, so it uses very little transfer.','Sales and photo counts are estimates; the real number depends on items per receipt and photo size.'],
  addH:'Add-ons',notesH:'Good to know',lang:'عربي',egp:'EGP',
  tiers:[
-  {k:'Starter',who:'Single shop, kiosk, café',db:'Shared cloud — your store’s data kept isolated and secure',lim:['1 branch','2 POS terminals (web, desktop, Android)','3 staff accounts','Up to 2,000 products'],lim4:['Customer ordering app','Up to 2 couriers']},
-  {k:'Growth',who:'Small chain, 2–3 branches',db:'Shared cloud — your store’s data kept isolated and secure',lim:['Up to 3 branches','6 POS terminals','10 staff accounts','Up to 10,000 products'],lim4:['Customer app with your name and logo','Up to 6 couriers']},
-  {k:'Business',who:'Established chain',db:'Your own private database + daily backups',lim:['Up to 10 branches','20 POS terminals','Unlimited staff','Reports and stock across all branches','iPhone (iOS) version included free'],lim4:['Customer app on your own Apple & Google accounts','Unlimited couriers']},
-  {k:'Enterprise',who:'Large retailer, 10+ branches',db:'Faster private server + daily backups',lim:['Unlimited branches and terminals','Priority support','Your own custom domain','Data migration and training','iPhone (iOS) version included free'],lim4:['Customer app + courier fleet','Higher email volume']}],
- apps:[['pos','POS','Works offline, barcode scanning, receipt printing and cash drawer. On iPhone, Android, Windows, Mac and the browser.',2],['admin','Admin dashboard','Products, prices, stock, branches, staff and reports — from phone or computer.',2],['cust','Customer app','Your customers order from their phone under your store’s name and logo, and track their orders. The iPhone version is available as an add-on.',4],['cour','Courier app','New orders reach couriers as a notification, first to accept gets it, with map and one-tap call.',4]],
- addons:[['Extra POS terminal','149 EGP / month'],['Extra branch','299 EGP / month'],['iPhone (iOS) version of the apps (free on Business and Enterprise)','300 EGP / month'],['Courier app on a 2-app Starter or Growth plan','299 EGP / month'],['SMS messages','Pay as you use'],['Data import from Excel or another POS','1,500 EGP one-time'],['Any custom change or extra feature for your store','Quoted separately before work starts']],
+  {k:'Starter',who:'Single shop, kiosk, café',db:'Shared cloud — your store’s data kept isolated and secure',lim:['1 branch','2 POS terminals (web, desktop, Android)','3 staff accounts','Up to 2,000 products']},
+  {k:'Growth',who:'Small chain, 2–3 branches',db:'Shared cloud — your store’s data kept isolated and secure',lim:['Up to 3 branches','6 POS terminals','10 staff accounts','Up to 10,000 products']},
+  {k:'Business',who:'Established chain',db:'Your own private database + daily backups',lim:['Up to 10 branches','20 POS terminals','Unlimited staff','Reports and stock across all branches','iPhone (iOS) version included free']},
+  {k:'Enterprise',who:'Large retailer, 10+ branches',db:'Faster private server + daily backups',lim:['Unlimited branches and terminals','Priority support','Your own custom domain','Data migration and training','iPhone (iOS) version included free','Higher email volume']}],
+ apps:[['pos','POS','Works offline, barcode scanning, receipt printing and cash drawer. On iPhone, Android, Windows, Mac and the browser.',2],['admin','Admin dashboard','Products, prices, stock, branches, staff and reports — from phone or computer.',2],['cust','Customer app','Your customers order from their phone under your store’s name and logo, and track their orders. The iPhone version is available as an add-on, and on Business and Enterprise you can publish it on your own Apple & Google accounts.',4],['cour','Courier app','New orders reach couriers as a notification, first to accept gets it, with map and one-tap call.',4]],
+ addons:[['Extra POS terminal','149 EGP / month'],['Extra branch','299 EGP / month'],['iPhone (iOS) version of the apps (free on Business and Enterprise)','300 EGP / month'],['Customer app and courier app','No subscription · 5% of customer-app sales'],['SMS messages','Pay as you use'],['Data import from Excel or another POS','1,500 EGP one-time'],['Any custom change or extra feature for your store','Quoted separately before work starts']],
  notes:['The setup fee covers branding the system with your logo, setting up accounts and publishing the apps.','Upgrade any time; your data moves with you.','Prices may change with the US dollar exchange rate, as hosting and cloud services are paid in dollars. We’ll give you advance notice before any change.']}
 };
-const PRICE=[[599,999],[1199,1899],[2499,3499],[4999,6999]],SETUP=[1500,3000,5000,10000],PICK=1;
+const PRICE=[599,1199,2499,4999],SETUP=[1500,3000,5000,10000],PICK=1;
 const DATA=[[.5,2,8,20],[2,5,20,50],[10,25,100,250],[1000,3000,10000,30000]],PER=[300000,5000];
-let lang='ar',bundle=0;
-try{const s=JSON.parse(localStorage.getItem('pricing')||'null');if(s){lang=s.lang==='en'?'en':'ar';bundle=s.bundle?1:0}}catch(e){}
+let lang='ar';
+try{const s=JSON.parse(localStorage.getItem('pricing')||'null');if(s){lang=s.lang==='en'?'en':'ar'}}catch(e){}
 const $=id=>document.getElementById(id);
 function render(){
  const t=S[lang],nf=n=>n.toLocaleString(lang==='ar'?'ar-EG':'en-US');
@@ -307,25 +318,24 @@ function render(){
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
  $('lang').textContent=t.lang;
  $('chips').innerHTML=t.chips.map(c=>`<span class="chip">${c}</span>`).join('');
- $('b2').setAttribute('aria-pressed',bundle===0);$('b4').setAttribute('aria-pressed',bundle===1);
- $('appsList').innerHTML=t.apps.map(a=>`<div class="app${a[3]===4?' plus':''}"><div class="ic">${IC[a[0]]}</div><h3>${a[1]}</h3><p>${a[2]}</p><span class="badge">${a[3]===4?t.bundle4:t.bundle2}</span></div>`).join('');
+ $('appsList').innerHTML=t.apps.map(a=>`<div class="app${a[3]===4?' plus':''}"><div class="ic">${IC[a[0]]}</div><h3>${a[1]}</h3><p>${a[2]}</p><span class="badge">${a[3]===4?t.badgeSep:t.badgeInc}</span></div>`).join('');
  $('tiers').innerHTML=t.tiers.map((x,i)=>`<div class="tier${i===PICK?' pick':''}">${i===PICK?`<span class="pill">${t.pick}</span>`:''}<h3>${x.k}</h3><span class="who">${x.who}</span>
-  <div class="amt">${nf(PRICE[i][bundle])} <small>${t.perMonth}</small></div>
+  <div class="amt">${nf(PRICE[i])} <small>${t.perMonth}</small></div>
   <span class="sub">${nf(SETUP[i])} ${t.egp} ${t.setup}</span>
-  <ul>${x.lim.concat(bundle?x.lim4:[]).map(l=>`<li>${l}</li>`).join('')}</ul>
+  <ul>${x.lim.map(l=>`<li>${l}</li>`).join('')}</ul>
   <ul class="dl">${[0,1,2].map(j=>`<li><b>${sz(DATA[j][i])}</b>&nbsp;${t.cardData[j]}</li>`).join('')}</ul>
   <div class="db">${x.db}</div></div>`).join('');
  $('dataHead').innerHTML=`<tr><th>${t.dataCol}</th>${t.tiers.map((x,i)=>`<th${i===PICK?' class="hl"':''}>${x.k}</th>`).join('')}<th>${t.extraCol}</th></tr>`;
- $('dataBody').innerHTML=t.dataRows.map((r,j)=>{const off=j===3&&!bundle;
-  const cells=DATA[j].map((v,i)=>{const hl=i===PICK?' class="hl"':'';return off?`<td${hl}>—</td>`:`<td${hl}><b>${j===3?nf(v):sz(v)}</b><small>${j<2?r[2](nf(Math.round(v*PER[j]))):r[2]()}</small></td>`}).join('');
-  return `<tr><td><b>${r[0]}</b><small>${off?t.only4:r[1]}</small></td>${cells}<td class="x">${off?'—':r[3]}</td></tr>`}).join('');
+ $('dataBody').innerHTML=t.dataRows.map((r,j)=>{  const cells=DATA[j].map((v,i)=>{const hl=i===PICK?' class="hl"':'';return `<td${hl}><b>${j===3?nf(v):sz(v)}</b><small>${j<2?r[2](nf(Math.round(v*PER[j]))):r[2]()}</small></td>`}).join('');
+  return `<tr><td><b>${r[0]}</b><small>${r[1]}</small></td>${cells}<td class="x">${r[3]}</td></tr>`}).join('');
  $('dataNotes').innerHTML=t.dataNotes.map(n=>`<li>${n}</li>`).join('');
  $('addons').innerHTML=t.addons.map(a=>`<tr><td>${a[0]}</td><td class="n">${a[1]}</td></tr>`).join('');
+ $('sepList').innerHTML=t.sepList.map(n=>`<li>${n}</li>`).join('');
+ $('hubList').innerHTML=t.hubList.map(n=>`<li>${n}</li>`).join('');
  $('notes').innerHTML=t.notes.map(n=>`<li>${n}</li>`).join('');
- try{localStorage.setItem('pricing',JSON.stringify({lang,bundle}))}catch(e){}
+ try{localStorage.setItem('pricing',JSON.stringify({lang}))}catch(e){}
 }
 $('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';render()};
-$('b2').onclick=()=>{bundle=0;render()};$('b4').onclick=()=>{bundle=1;render()};
 render();
 }
 </script>
